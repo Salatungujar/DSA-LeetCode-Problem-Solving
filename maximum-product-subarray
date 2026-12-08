@@ -1,0 +1,22 @@
+class Solution:
+    def maxProduct(self, nums: List[int]) -> int:
+        # Initialize to max element to handle single-element or all-negative arrays
+        res = max(nums)
+        curMin, curMax = 1, 1
+        
+        for n in nums:
+            # Zero breaks the subarray; reset running products to 1
+            if n == 0:
+                curMax, curMin = 1, 1
+                continue
+            
+            # Store n * curMax before updating curMax, as curMin needs the previous value
+            temp = n * curMax
+            
+            # Track both extremes since multiplying by a negative flips min to max
+            curMax = max(n * curMax, n * curMin, n)
+            curMin = min(temp, n * curMin, n)
+            
+            res = max(res, curMax)
+            
+        return res
