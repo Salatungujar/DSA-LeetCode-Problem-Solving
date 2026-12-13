@@ -1,0 +1,13 @@
+class Solution:
+    def change(self, amount: int, coins: list[int]) -> int:
+    
+        # dp[a] stores the number of combinations to make amount 'a'
+        dp = [0] * (amount + 1)
+        dp[0] = 1  # One way to make 0: use no coins
+
+        for coin in coins:
+            # Moving left-to-right allows reusing the current coin (unbounded knapsack)
+            for a in range(coin, amount + 1):
+                dp[a] += dp[a - coin]
+
+        return dp[amount]
