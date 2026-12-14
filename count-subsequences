@@ -1,0 +1,24 @@
+class Solution:
+    def numDistinct(self, s: str, t: str) -> int:
+        cache = {}
+
+        def dfs(i, j):
+            # Base case: entire target string 't' is matched
+            if j == len(t):
+                return 1
+            # Base case: 's' is exhausted before matching 't'
+            if i == len(s):
+                return 0
+            if (i, j) in cache:
+                return cache[(i, j)]
+
+            if s[i] == t[j]:
+                # Take s[i] (move both pointers) + Skip s[i] (move only i)
+                cache[(i, j)] = dfs(i + 1, j + 1) + dfs(i + 1, j)
+            else:
+                # Characters don't match, must skip s[i]
+                cache[(i, j)] = dfs(i + 1, j)
+
+            return cache[(i, j)]
+
+        return dfs(0, 0)
