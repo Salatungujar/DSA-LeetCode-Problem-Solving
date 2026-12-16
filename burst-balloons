@@ -1,0 +1,25 @@
+class Solution:
+    def maxCoins(self, nums: List[int]) -> int:
+        # Pad with 1s at both ends to handle boundary bursts cleanly
+        nums = [1] + nums + [1]
+        dp = {}
+
+        # Returns max coins from bursting all balloons in inclusive range [l, r]
+        def dfs(l, r):
+            if l > r:
+                return 0
+            if (l, r) in dp:
+                return dp[(l, r)]
+            
+            dp[(l, r)] = 0
+            # Try each balloon 'i' as the LAST one to burst in [l, r]
+            for i in range(l, r + 1):
+                # Since 'i' bursts last, its adjacent intact neighbors are l-1 and r+1
+                coins = nums[l - 1] * nums[i] * nums[r + 1]
+                # Solve independent left [l, i-1] and right [i+1, r] subproblems
+                coins += dfs(i + 1, r) + dfs(l, i - 1)
+                dp[(l, r)] = max(dp[(l, r)], coins)
+            
+            return dp[(l, r)]
+        
+        return dfs(1, len(nums) - 2)
