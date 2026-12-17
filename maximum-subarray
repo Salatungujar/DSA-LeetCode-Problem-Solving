@@ -1,0 +1,14 @@
+class Solution:
+    def maxSubArray(self, nums: List[int]) -> int:
+
+        maxSum = nums[0]  # Tracks the highest sum found so far
+        curSub = 0
+
+        for n in nums:
+            # Discard negative prefix since it reduces future subarray sums
+            if curSub < 0:
+                curSub = 0
+            curSub += n
+            maxSum = max(maxSum, curSub)
+
+        return maxSum
