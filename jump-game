@@ -1,0 +1,12 @@
+class Solution:
+    def canJump(self, nums: List[int]) -> bool:
+        goal = len(nums) - 1
+
+        # Traverse backwards from the end to check if we can reach the goal
+        for i in range(len(nums) - 1, -1, -1):
+            # If index i can reach the current goal, shift the goal closer to i
+            if i + nums[i] >= goal:
+                goal = i
+
+        # If goal reaches index 0, the end is reachable from the start
+        return True if goal == 0 else False
