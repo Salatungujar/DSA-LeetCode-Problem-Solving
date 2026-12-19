@@ -1,0 +1,20 @@
+class Solution:
+
+  def isNStraightHand(self, hand: List[int], groupSize: int) -> bool:
+    # Total cards must be evenly divisible into groups
+    if len(hand) % groupSize != 0:
+      return False
+
+    count = Counter(hand)
+
+    # Greedily form groups starting from the smallest available card
+    for start in sorted(count):
+      freq = count[start]
+      if freq > 0:
+        # Check and consume 'freq' consecutive cards for all groups starting here
+        for card in range(start, start + groupSize):
+          if count[card] < freq:
+            return False
+          count[card] -= freq
+
+    return True
