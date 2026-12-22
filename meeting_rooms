@@ -1,0 +1,14 @@
+class Solution:
+    def canAttendMeetings(self, intervals: List[Interval]) -> bool:
+        # Sort intervals by start time to easily check adjacent overlaps
+        intervals.sort(key = lambda i : i.start)
+
+        for i in range(1, len(intervals)):
+            i1 = intervals[i - 1]
+            i2 = intervals[i]
+
+            # Overlap occurs if the previous meeting ends after the current one starts
+            if i1.end > i2.start:
+                return False
+                
+        return True
