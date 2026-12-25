@@ -1,0 +1,20 @@
+class Solution:
+    def isHappy(self, n: int) -> bool:
+        # Calculates the sum of the squares of digits
+        def get_next(numbers):
+            total_sum = 0
+            while numbers > 0:
+                digit = numbers % 10
+                total_sum += digit ** 2
+                numbers = numbers // 10
+            return total_sum
+
+        slow = n
+        fast = get_next(n)
+
+        # Use Floyd's cycle detection to check for 1 or an infinite loop
+        while fast != 1 and slow != fast:
+            slow = get_next(slow)
+            fast = get_next(get_next(fast))
+
+        return fast == 1
