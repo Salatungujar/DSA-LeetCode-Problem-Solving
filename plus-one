@@ -1,0 +1,19 @@
+class Solution:
+    def plusOne(self, digits: List[int]) -> List[int]:
+        digits = digits[::-1]  # Peeche se addition aasan karne ke liye reverse kiya
+        one, i = 1, 0  # 'one' carry ko track karta hai
+
+        while one:
+            if i < len(digits):
+                if digits[i] == 9:
+                    digits[i] = 0
+                else:
+                    digits[i] += 1
+                    one = 0  # Carry settle ho gaya, loop ruk jayega
+            else:
+                digits.append(1)  # Sab digits 9 the (e.g., [9, 9] ->)
+                one = 0
+
+            i += 1
+
+        return digits[::-1]
