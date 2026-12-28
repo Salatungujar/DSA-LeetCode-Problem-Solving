@@ -1,0 +1,19 @@
+class CountSquares:  
+    def __init__(self):
+        self.ptsCount = defaultdict(int)  # Stores frequency of each (x, y) point
+        self.pts = []
+
+    def add(self, point: List[int]) -> None:
+        self.ptsCount[tuple(point)] += 1
+        self.pts.append(point)
+
+    def count(self, point: List[int]) -> int:
+        res = 0
+        px, py = point
+        for x, y in self.pts:
+            # Skip if not a valid non-zero diagonal (width must equal height)
+            if (abs(py - y) != abs(px - x)) or x == px or y == py:
+                continue
+            # Multiply frequencies of the other two implied corners
+            res += self.ptsCount[(x, py)] * self.ptsCount[(px, y)]
+        return res
