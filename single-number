@@ -1,0 +1,7 @@
+class Solution:
+    def singleNumber(self, nums: List[int]) -> int:
+        res = 0
+        for n in nums:
+            # XOR cancels out duplicate pairs (a ^ a = 0), leaving only the unique number
+            res = n ^ res
+        return res
