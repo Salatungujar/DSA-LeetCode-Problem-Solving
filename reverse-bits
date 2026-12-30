@@ -1,0 +1,9 @@
+class Solution:
+    def reverseBits(self, n: int) -> int:
+        res = 0
+        for i in range(32):
+            # Extract the i-th bit from the right
+            bit = (n >> i) & 1
+            # Place the extracted bit into its mirrored position from the left
+            res = res | (bit << (31 - i))
+        return res
