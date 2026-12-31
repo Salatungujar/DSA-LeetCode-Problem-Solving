@@ -1,0 +1,10 @@
+class Solution:
+    def missingNumber(self, nums: List[int]) -> int:
+        # Start with n because the loop only checks indices from 0 to n - 1
+        res = len(nums)
+
+        for i in range(len(nums)):
+            # Add the difference between expected number (i) and actual number (nums[i])
+            res += (i - nums[i])
+            
+        return res
